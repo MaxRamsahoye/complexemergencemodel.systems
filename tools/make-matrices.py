@@ -322,6 +322,15 @@ STYLE = '''<style>
       line-height: 1.4;
     }
 
+    /* the matrices' intro narrower; Generative Dynamics Decomposed's description wider */
+    .mx-top > .page-intro {
+      max-width: 760px;
+    }
+
+    #generative-dynamics .mx-view-desc {
+      max-width: 960px;
+    }
+
     /* the table: the full width, its first column the row's name in IBM,
        the cells in the serif; scrolling sideways on narrow screens */
     .mx-scroll {
