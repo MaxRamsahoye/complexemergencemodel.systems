@@ -57,7 +57,7 @@ M.append(dict(
   desc='Schmachtenberger&rsquo;s generator functions read through the Complex Emergence Model: how each is co-produced across the structures and scales of human agency.',
   read='../#generative-dynamics',
   cols=['Structure', 'The Multi-Polar Trap', 'Exponential Technological Acceleration', 'Narrow-Boundary Problem-Solving'],
-  lead=['', 'Competing actors each do what, if all do it, leaves all worse off &ndash; and none can refrain alone', 'Technological power grows exponentially, outpacing the wisdom and governance to wield it', 'Problems solved in narrow, isolated ways, pushing harm elsewhere and creating new problems'],
+  lead=['Scales of agency and civilisational structures', 'Competing actors each do what, if all do it, leaves all worse off &ndash; and none can refrain alone', 'Technological power grows exponentially, outpacing the wisdom and governance to wield it', 'Problems solved in narrow, isolated ways, pushing harm elsewhere and creating new problems'],
   rows=[
     ['Microstructure <span>Individual Agency</span>', 'Individually reasonable choices: &lsquo;if I don&rsquo;t, someone else will&rsquo;; responsibility diffused', 'Unprecedented leverage: a researcher, hacker or small team now wields capacities once reserved for states', 'Specialists rewarded for narrow objectives, rarely placed to see second-order effects'],
     ['Mesostructure <span>Collective Agency</span>', 'Firms and states as the principal players &ndash; yet coalitions, treaties and standards can escape the trap', 'Labs, firms and defence establishments favour speed over safety; regulators lag behind', 'Organisations siloed by design, solving their problem by exporting its costs'],
