@@ -67,6 +67,11 @@ M.append(dict(
     ['Superstructure <span>Cultural Psychology</span>', 'Defines what counts as winning and supplies us-and-them narratives &ndash; or shared norms that underwrite cooperation (Ostrom)', 'Narratives of progress and disruption legitimise speed; sense-making lags', 'The analytic paradigm of modernity: problems broken into parts, each to an expert'],
     ['Substructure <span>Evolutionary Psychology</span>', 'Status competition, in-group loyalty, short-term discounting &ndash; alongside reciprocity and norm enforcement', 'Evolved for local, linear worlds: we intuit exponential growth and distant risks poorly', 'Cognition tuned to immediate, local threats; a preference for simple causes and single culprits'],
   ],
+  figure=('<div class="mx-dg">'
+          '<div class="mx-dg-tabs" role="group" aria-label="Generators"></div>'
+          '<div class="mx-dg-figure"></div>'
+          '<p class="mx-dg-hint">Choose a generator, then select any combination of scales of agency and structures to read across the matrix below, or the generator for all of them.</p>'
+          '</div>'),
   more='These generator functions belong to the metastructure and macrostructure: not located in any one structure, but recurring system dynamics that emerge from and operate through all of them. See <a href="https://maxramsahoye.github.io/themetacrisis/decomposed/" target="_blank" rel="noopener">Generative Dynamics Decomposed</a> at <a href="https://maxramsahoye.github.io/themetacrisis/" target="_blank" rel="noopener"><em>The Metacrisis as Problem Complex, Generative Dynamics &amp; Attractor States</em></a> for a breakdown of a larger set of 20+ generators, including the 3 displayed here.'))
 
 def thumb(i):
@@ -94,9 +99,9 @@ for i, m in enumerate(M):
     for r in m['rows']:
         t += '<tr><th scope="row">%s</th>%s</tr>' % (r[0], ''.join('<td>%s</td>' % c for c in r[1:]))
     t += '</tbody></table>'
-    views += ('<section class="mx-view" id="%s" hidden><p class="mx-kicker mx-view-kicker" data-secs="%s">%s</p><h1 class="page-title mx-view-title">%s</h1><p class="mx-view-desc">%s</p>'
+    views += ('<section class="mx-view" id="%s" hidden><p class="mx-kicker mx-view-kicker" data-secs="%s">%s</p><h1 class="page-title mx-view-title">%s</h1><p class="mx-view-desc">%s</p>%s'
               '<div class="mx-scroll">%s</div>%s<p class="mx-read"><a href="%s">Read the section</a></p></section>') % (
-              m['id'], ' '.join(m['secs']), m['kicker'], m['title'], m['desc'] + ((' ' + m['more']) if m.get('more') else ''), t, ('<p class="mx-note">%s</p>' % m['note']) if m.get('note') else '', m['read'])
+              m['id'], ' '.join(m['secs']), m['kicker'], m['title'], m['desc'] + ((' ' + m['more']) if m.get('more') else ''), m.get('figure', ''), t, ('<p class="mx-note">%s</p>' % m['note']) if m.get('note') else '', m['read'])
 
 STYLE = '''<style>
     /* no band at the top and no footer, as on the Models page: the corner
@@ -440,6 +445,166 @@ STYLE = '''<style>
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
+
+    /* Matrix 3's diagram, after Generative Dynamics: Decomposed on The
+       Metacrisis: one generator at a time, a system dynamic of the
+       metastructure, above what it is at each scale of agency and in each
+       civilisational structure; a selection reads across the table */
+    .mx-dg {
+      --dg-accent: var(--link-blue);
+      --dg-tint: color-mix(in srgb, var(--link-blue) 9%, var(--canvas-bg));
+      --dg-line: color-mix(in srgb, var(--canvas-ink) 32%, var(--canvas-bg));
+      margin: 0 0 72px;
+    }
+
+    .mx-dg-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 30px;
+      border-bottom: 1px solid color-mix(in srgb, var(--canvas-ink) 14%, var(--canvas-bg));
+      margin: 0 0 12px;
+    }
+
+    .mx-dg-tab {
+      font: inherit;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin: 0 0 -1px;
+      padding: 0 0 12px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mx-dg-tab:hover {
+      color: var(--canvas-ink);
+    }
+
+    .mx-dg-tab[aria-pressed="true"] {
+      color: var(--canvas-ink);
+      border-bottom-color: var(--dg-accent);
+    }
+
+    .mx-dg-figure {
+      overflow-x: auto;
+      margin: 24px 0 0;
+    }
+
+    .mx-dg-figure svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+
+    .mx-dg-hint {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 18px 0 0;
+    }
+
+    .mx-dg text {
+      fill: var(--canvas-ink);
+    }
+
+    .mx-dg text.dg-serif {
+      font-family: var(--serif);
+      font-weight: 600;
+    }
+
+    .mx-dg text.dg-small {
+      font-family: 'IBM Plex Sans', sans-serif;
+      fill: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mx-dg .dg-rule {
+      stroke: color-mix(in srgb, var(--canvas-ink) 14%, var(--canvas-bg));
+      stroke-width: 1;
+    }
+
+    .mx-dg .dg-node,
+    .mx-dg .dg-edge {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .mx-dg .dg-box {
+      fill: var(--canvas-bg);
+      stroke: color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg));
+      stroke-width: 1;
+      filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--canvas-ink) 9%, transparent));
+      transition: fill 0.25s ease, stroke 0.25s ease;
+    }
+
+    .mx-dg .dg-node:hover .dg-box {
+      stroke: color-mix(in srgb, var(--canvas-ink) 45%, var(--canvas-bg));
+    }
+
+    .mx-dg .dg-node.is-on .dg-box {
+      fill: var(--dg-tint);
+      stroke: var(--dg-accent);
+      stroke-width: 1.75;
+    }
+
+    .mx-dg .dg-node.is-on text.dg-serif {
+      fill: var(--dg-accent);
+    }
+
+    .mx-dg .dg-stroke {
+      stroke: var(--dg-line);
+      stroke-width: 1.5;
+      fill: none;
+      transition: stroke 0.25s ease;
+    }
+
+    .mx-dg .dg-arrowhead {
+      fill: var(--dg-line);
+      transition: fill 0.25s ease;
+    }
+
+    .mx-dg .dg-hit {
+      stroke: transparent;
+      stroke-width: 28;
+      fill: none;
+      pointer-events: stroke;
+    }
+
+    .mx-dg .dg-edge:hover .dg-stroke {
+      stroke: var(--canvas-ink);
+    }
+
+    .mx-dg .dg-edge:hover .dg-arrowhead {
+      fill: var(--canvas-ink);
+    }
+
+    .mx-dg .dg-edge.is-on .dg-stroke {
+      stroke: var(--dg-accent);
+      stroke-width: 2.5;
+    }
+
+    .mx-dg .dg-edge.is-on .dg-arrowhead {
+      fill: var(--dg-accent);
+    }
+
+    .mx-dg :is(.dg-node, .dg-edge):focus-visible :is(.dg-box, .dg-stroke) {
+      stroke: var(--dg-accent);
+    }
+
+    /* (the table read through the diagram: the chosen generator's column,
+       and any chosen scales and structures, with the rest faded) */
+    #generative-dynamics .mx-table :is(th, td) {
+      transition: opacity 0.25s ease;
+    }
+
+    #generative-dynamics .mx-table .mx-faded {
+      opacity: 0.28;
+    }
   </style>
 </head>
 '''
@@ -515,6 +680,112 @@ script = '''<script>
         setTimeout(function () { window.scrollTo(0, 0); }, 0);
         window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 30); });
       }
+    })();
+    // Matrix 3's diagram, drawn from the matrix itself: its columns the
+    // generators, its rows the scales of agency and the structures
+    (function () {
+      var box = document.querySelector('#generative-dynamics .mx-dg');
+      var table = document.querySelector('#generative-dynamics .mx-table');
+      if (!box || !table) return;
+      var tabs = box.querySelector('.mx-dg-tabs'), fig = box.querySelector('.mx-dg-figure');
+      var NS = 'http://www.w3.org/2000/svg';
+      var dec = document.createElement('textarea');
+      function plain(h) { dec.innerHTML = h; return dec.value; }
+      function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function wrap(text, n) {
+        var lines = [], line = '';
+        plain(text).split(/\\s+/).forEach(function (w) {
+          var next = line ? line + ' ' + w : w;
+          if (line && next.length > n) { lines.push(line); line = w; } else line = next;
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+      function textBlock(x, y, lines, size, cls, lh) {
+        var y0 = y - (lines.length - 1) * lh / 2;
+        return '<text class="' + cls + '" x="' + x + '" y="' + y0 + '" font-size="' + size + '" text-anchor="middle" dominant-baseline="middle">' +
+          lines.map(function (l, i) { return '<tspan x="' + x + '" dy="' + (i ? lh : 0) + '">' + esc(l) + '</tspan>'; }).join('') + '</text>';
+      }
+      function boxSvg(id, cx, cy, w, h, title, size, chars, sub, subY) {
+        return '<g class="dg-node" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(plain(title)) + '">' +
+          '<rect class="dg-box" x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" rx="14"/>' +
+          textBlock(cx, cy - 8, wrap(title, chars), size, 'dg-serif', size * 1.18) +
+          '<text class="dg-small" x="' + cx + '" y="' + subY + '" font-size="11" text-anchor="middle">' + esc(sub) + '</text></g>';
+      }
+      function elbowSvg(id, x1, y1, x2, y2, railY, label) {
+        var end = y2 - 9, d = 'M' + x1 + ',' + y1 + ' V' + railY + ' H' + x2 + ' V' + end;
+        return '<g class="dg-edge" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">' +
+          '<path class="dg-stroke" d="' + d + '" stroke-linejoin="round"/>' +
+          '<polygon class="dg-arrowhead" points="' + (x2 - 5.5) + ',' + (end - 1) + ' ' + (x2 + 5.5) + ',' + (end - 1) + ' ' + x2 + ',' + (y2 - 1) + '"/>' +
+          '<path class="dg-hit" d="M' + x2 + ',' + railY + ' V' + end + '"/></g>';
+      }
+      var heads = Array.prototype.slice.call(table.querySelectorAll('thead tr:first-child th')).slice(1).map(function (th) { return th.textContent; });
+      var parts = Array.prototype.map.call(table.querySelectorAll('tbody tr'), function (tr) {
+        var th = tr.querySelector('th'), span = th.querySelector('span');
+        return { name: span ? span.textContent : th.textContent, structure: th.firstChild.textContent.trim() };
+      });
+      var GX = 600, GY = 92, GW = 460, GH = 112, CY = 400, CW = 150, CH = 118;
+      var XS = [105, 267, 429, 625, 787, 949, 1111];
+      var GROUPS = [['Scales of Agency', 0, 3], ['Civilisational Structures', 3, 7]];
+      var gen = 0, picks = [];
+      tabs.innerHTML = heads.map(function (h, i) { return '<button class="mx-dg-tab" type="button" data-gen="' + i + '">' + esc(h) + '</button>'; }).join('');
+      function draw() {
+        var title = heads[gen], lines = '', cards = '', groups = '';
+        GROUPS.forEach(function (g) {
+          var x0 = XS[g[1]] - CW / 2, x1 = XS[g[2] - 1] + CW / 2, yb = CY - 8 + CH / 2;
+          groups += '<line class="dg-rule" x1="' + x0 + '" y1="' + (yb + 22) + '" x2="' + x1 + '" y2="' + (yb + 22) + '"/>' +
+            '<text class="dg-small" x="' + x0 + '" y="' + (yb + 44) + '" font-size="13">' + g[0] + '</text>';
+        });
+        parts.forEach(function (pt, i) {
+          var top = GY - 8 + GH / 2, bot = CY - 8 - CH / 2;
+          lines += elbowSvg('gd--part-' + i, GX, top, XS[i], bot, top + (bot - top) * 0.5, title + ' in the ' + pt.structure);
+          cards += boxSvg('part-' + i, XS[i], CY - 8, CW, CH, pt.name, 18, 13, pt.structure, CY + CH / 2 - 20);
+        });
+        var g = boxSvg('gd', GX, GY - 8, GW, GH, title, 27, 30, 'Metastructure · System Dynamics', GY + GH / 2 - 20);
+        fig.innerHTML = '<svg xmlns="' + NS + '" viewBox="0 20 1200 ' + (CY + CH / 2 + 50) + '" role="img" aria-label="' + esc(title) + ' decomposed">' +
+          groups + '<g>' + lines + '</g><g>' + g + cards + '</g></svg>';
+        tabs.querySelectorAll('.mx-dg-tab').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.gen === gen ? 'true' : 'false'); });
+        paint();
+      }
+      function paint() {
+        var root = fig.firstChild;
+        root.querySelectorAll('.is-on').forEach(function (n) { n.classList.remove('is-on'); });
+        var ids = picks.length ? picks : parts.map(function (pt, i) { return i; });
+        ids.forEach(function (i) {
+          var e = root.querySelector('.dg-edge[data-id="gd--part-' + i + '"]'), c = root.querySelector('.dg-node[data-id="part-' + i + '"]');
+          if (e) { e.classList.add('is-on'); e.parentNode.appendChild(e); }
+          if (c) c.classList.add('is-on');
+        });
+        root.querySelector('.dg-node[data-id="gd"]').classList.add('is-on');
+        // (the table: the generator's column; with picks, their rows alone)
+        table.querySelectorAll('tr').forEach(function (tr) {
+          var body = tr.parentNode.tagName === 'TBODY', r = body ? Array.prototype.indexOf.call(tr.parentNode.children, tr) : -1;
+          Array.prototype.forEach.call(tr.children, function (cell, c) {
+            var off = (c > 0 && c !== gen + 1) || (body && picks.length && picks.indexOf(r) < 0);
+            cell.classList.toggle('mx-faded', !!off);
+          });
+        });
+      }
+      function pick(el) {
+        var id = el.getAttribute('data-id');
+        if (id === 'gd') picks = [];
+        else {
+          var i = +id.replace(/^(gd--)?part-/, ''), k = picks.indexOf(i);
+          if (k >= 0) picks.splice(k, 1); else picks.push(i);
+        }
+        paint();
+      }
+      fig.addEventListener('click', function (e) { var el = e.target.closest('.dg-edge, .dg-node'); if (el) pick(el); });
+      fig.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var el = e.target.closest('.dg-edge, .dg-node');
+        if (el) { e.preventDefault(); pick(el); }
+      });
+      tabs.addEventListener('click', function (e) {
+        var b = e.target.closest('.mx-dg-tab');
+        if (b) { gen = +b.dataset.gen; picks = []; draw(); }
+      });
+      draw();
     })();
   </script>
 
