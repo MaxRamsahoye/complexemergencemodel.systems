@@ -67,7 +67,7 @@ M.append(dict(
     ['Superstructure <span>Cultural Psychology</span>', 'Defines what counts as winning and supplies us-and-them narratives &ndash; or shared norms that underwrite cooperation (Ostrom)', 'Narratives of progress and disruption legitimise speed; sense-making lags', 'The analytic paradigm of modernity: problems broken into parts, each to an expert'],
     ['Substructure <span>Evolutionary Psychology</span>', 'Status competition, in-group loyalty, short-term discounting &ndash; alongside reciprocity and norm enforcement', 'Evolved for local, linear worlds: we intuit exponential growth and distant risks poorly', 'Cognition tuned to immediate, local threats; a preference for simple causes and single culprits'],
   ],
-  more='These generator functions belong to the metastructure and macrostructure: not located in any one structure, but recurring system dynamics that emerge from and operate through all of them.'))
+  more='These generator functions belong to the metastructure and macrostructure: not located in any one structure, but recurring system dynamics that emerge from and operate through all of them. See <a href="https://maxramsahoye.github.io/themetacrisis/decomposed/" target="_blank" rel="noopener">Generative Dynamics Decomposed</a> at <em>The Metacrisis as Problem Complex, Generative Dynamics &amp; Attractor States</em> for a breakdown of a larger set of 20+ generators, including the 3 displayed here.'))
 
 def thumb(i):
     # a small matrix: a header row and column in violet, cells in tints
