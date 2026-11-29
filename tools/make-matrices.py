@@ -354,7 +354,7 @@ STYLE = '''<style>
 
     .mx-table th,
     .mx-table td {
-      padding: 16px 18px 18px 0;
+      padding: 20px 22.5px 22.5px 0;
       text-align: left;
       vertical-align: top;
       border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
@@ -375,12 +375,12 @@ STYLE = '''<style>
 
     .mx-table th:first-child,
     .mx-table td:first-child {
-      padding-left: 18px;
+      padding-left: 22.5px;
     }
 
     .mx-table thead th {
-      padding-top: 16px;
-      padding-bottom: 14px;
+      padding-top: 20px;
+      padding-bottom: 17.5px;
       border-top: none;
       font-family: var(--mono-caps);
       font-size: 11px;
@@ -416,11 +416,11 @@ STYLE = '''<style>
     }
 
     .mx-table td {
-      padding-left: 18px;
+      padding-left: 22.5px;
     }
 
     .mx-table .mx-lead td {
-      padding-top: 4px;
+      padding-top: 5px;
       border-top: none;
       font-style: italic;
       background: var(--mx-head);
@@ -454,7 +454,7 @@ STYLE = '''<style>
       --dg-accent: var(--link-blue);
       --dg-tint: color-mix(in srgb, var(--link-blue) 9%, var(--canvas-bg));
       --dg-line: color-mix(in srgb, var(--canvas-ink) 32%, var(--canvas-bg));
-      margin: 0 0 72px;
+      margin: 0 0 120px;
     }
 
     .mx-dg-tabs {
@@ -490,7 +490,7 @@ STYLE = '''<style>
 
     .mx-dg-figure {
       overflow-x: auto;
-      margin: 24px 0 0;
+      margin: 56px 0 0;
     }
 
     .mx-dg-figure svg {
@@ -504,7 +504,7 @@ STYLE = '''<style>
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 13px;
       color: var(--muted);
-      margin: 18px 0 0;
+      margin: 40px 0 0;
     }
 
     .mx-dg text {
