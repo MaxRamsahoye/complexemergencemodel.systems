@@ -72,7 +72,7 @@ M.append(dict(
           '<div class="mx-dg-figure"></div>'
           '<p class="mx-dg-hint">Choose a generator, then select any combination of scales of agency and structures to read across the matrix below, or the generator for all of them.</p>'
           '</div>'),
-  more='These generator functions belong to the metastructure and macrostructure: not located in any one structure, but recurring system dynamics that emerge from and operate through all of them. See <a href="https://maxramsahoye.github.io/themetacrisis/decomposed/" target="_blank" rel="noopener">Generative Dynamics Decomposed</a> at <a href="https://maxramsahoye.github.io/themetacrisis/" target="_blank" rel="noopener"><em>The Metacrisis as Problem Complex, Generative Dynamics &amp; Attractor States</em></a> for a breakdown of a larger set of 20+ generators, including the 3 displayed here.'))
+  more='These generator functions belong to the metastructure and macrostructure: not located in any one structure, but recurring system dynamics that emerge from and operate through all of them. See <a href="https://maxramsahoye.github.io/themetacrisis.global/decomposed/" target="_blank" rel="noopener">Generative Dynamics Decomposed</a> at <a href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener"><em>The Metacrisis as Problem Complex, Generative Dynamics &amp; Attractor States</em></a> for a breakdown of a larger set of 20+ generators, including the 3 displayed here.'))
 
 def thumb(i):
     # a small matrix: a header row and column in violet, cells in tints
